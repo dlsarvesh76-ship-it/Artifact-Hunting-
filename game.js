@@ -300,6 +300,7 @@
   function collides(x, y, radius) {
     const level = state.level;
     for (const [rx, ry, rw, rh] of level.walls) {
+      if (state.unlocked && state.levelIndex === 1 && rx === 775 && ry === 251) continue;
       const closestX = Math.max(rx, Math.min(x, rx + rw));
       const closestY = Math.max(ry, Math.min(y, ry + rh));
       const dx = x - closestX, dy = y - closestY;
@@ -315,7 +316,7 @@
   }
 
   function obstacleRects() {
-    if (state.levelIndex !== 1 || !state.unlocked) return [];
+    if (state.levelIndex !== 1 || state.unlocked) return [];
     return [[775, 251, 109, 26]];
   }
 
