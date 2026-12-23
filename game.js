@@ -339,8 +339,8 @@
 
   function tryMove(dx, dy) {
     const speed = 180;
-    const nx = state.player.x + dx * speed * deltaTime;
-    const ny = state.player.y + dy * speed * deltaTime;
+    const nx = Math.max(state.player.r, Math.min(960 - state.player.r, state.player.x + dx * speed * deltaTime));
+    const ny = Math.max(state.player.r, Math.min(600 - state.player.r, state.player.y + dy * speed * deltaTime));
     if (!collides(nx, state.player.y, state.player.r)) state.player.x = nx;
     if (!collides(state.player.x, ny, state.player.r)) state.player.y = ny;
     if (dx) state.facing = Math.sign(dx);
