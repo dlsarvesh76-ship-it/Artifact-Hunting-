@@ -154,6 +154,7 @@
   }
 
   function instructions() {
+    state.mode = 'instructions';
     showScreen('instructions', 'READ THE<br><span>RUINS</span>', 'Explore with WASD or the arrow keys. Walk up to a map scrap, relic, or switch and press E. Map clues appear in your journal; watch for a golden glimmer near buried treasure. In the Sanctum, use F to spend one of your three flares and reveal nearby secrets.', [
       { label: 'CHOOSE A LEVEL', action: levelSelect },
       { label: 'BACK', action: titleScreen }
@@ -765,6 +766,7 @@
       else if (key === 'Escape') {
         if (state.mode === 'playing') pauseGame();
         else if (state.mode === 'paused') { state.mode = 'playing'; hideScreen(); lastTime = performance.now(); }
+        else if (state.mode === 'instructions' || state.mode === 'select') titleScreen();
       } else if (key === ' ' && state.mode === 'playing') pauseGame();
     } else state.keys.delete(key);
   }
