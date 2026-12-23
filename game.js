@@ -680,6 +680,14 @@
       pulseGradient.addColorStop(1, 'rgba(226, 180, 90, 0)');
       ctx.fillStyle = pulseGradient;
       ctx.fillRect(0, 0, 960, 600);
+      const ringProgress = 1 - state.pulse / 2.4;
+      ctx.save();
+      ctx.strokeStyle = `rgba(241, 202, 117, ${(1 - ringProgress) * .55})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(state.player.x, state.player.y, 24 + ringProgress * 260, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
     }
   }
 
