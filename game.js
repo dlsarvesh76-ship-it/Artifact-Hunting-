@@ -111,7 +111,8 @@
     keys: new Set(), score: 0, elapsed: 0, remaining: 0, resources: 0,
     foundArtifacts: new Set(), foundFragments: new Set(), activeSwitches: new Set(),
     inventory: [], unlocked: false, facing: 1, near: null, toastTimer: 0,
-    pulse: 0, walk: 0, soundOn: false, audio: null, musicTimer: null
+    pulse: 0, walk: 0, soundOn: false, audio: null, musicTimer: null,
+    lastFragmentsKey: null, lastInventoryKey: null
   };
 
   function showScreen(kind, title, copy, buttons, eyebrow) {
@@ -191,6 +192,8 @@
     state.pulse = 0;
     state.facing = 1;
     state.walk = 0;
+    state.lastFragmentsKey = null;
+    state.lastInventoryKey = null;
     state.player = { ...state.level.start, r: 12 };
     state.keys.clear();
     ui.pause.disabled = false;
@@ -276,23 +279,26 @@
     ui.resource.textContent = state.levelIndex === 0 ? `${state.foundFragments.size} / ${level.fragments.length}` : `${state.resources} LEFT`;
     ui.score.textContent = String(state.score).padStart(4, '0');
     ui.fragmentCount.textContent = `${state.foundFragments.size} / ${level.fragments.length}`;
-    if (!state.foundFragments.size) {
-      ui.fragments.innerHTML = '<p class="empty-note">Your map is waiting to be pieced together.</p>';
-    } else {
-      ui.fragments.innerHTML = '';
-      state.foundFragments.forEach(index => {
-        const fragment = level.fragments[index];
-        const card = document.createElement('article');
-        card.className = 'fragment-card';
-        const heading = document.createElement('strong');
-        heading.textContent = `✧ ${fragment.title}`;
-        const clue = document.createElement('p');
-        clue.textContent = fragment.clue;
-        card.append(heading, clue);
-        ui.fragments.appendChild(card);
-      });
+    const fragmentsKey = Array.from(state.foundFragments).sort((a, b) => a - b).join(',');
+    if (fragmentsKey !== state.lastFragmentsKey) {
+      state.lastFragmentsKey = fragmentsKey;
+      if (!state.foundFragments.size) {
+        ui.fragments.innerHTML = '<p class="empty-note">Your map is waiting to be pieced together.</p>';
+      } else {
+        ui.fragments.innerHTML = '';
+        state.foundFragments.forEach(index => {
+          const fragment = level.fragments[index];
+          const card = document.createElement('article');
+          card.className = 'fragment-card';
+          const heading = document.createElement('strong');
+          heading.textContent = `✧ ${fragment.title}`;
+          const clue = document.createElement('p');
+          clue.textContent = fragment.clue;
+          card.append(heading, clue);
+          ui.fragments.appendChild(card);
+        });
+      }
     }
-    ui.inventory.innerHTML = '';
     const items = state.inventory.slice();
     if (state.levelIndex === 1) {
       items.push(`${state.resources} ${state.resources === 1 ? 'flare' : 'flares'}`);
@@ -300,13 +306,18 @@
       if (state.activeSwitches.has('moon')) items.push('Moon switch');
       if (state.unlocked) items.push('Secret gate open');
     }
-    if (!items.length) ui.inventory.innerHTML = '<span class="inventory-empty">Nothing packed yet</span>';
-    items.forEach(item => {
-      const chip = document.createElement('span');
-      chip.className = 'inventory-chip';
-      chip.textContent = item;
-      ui.inventory.appendChild(chip);
-    });
+    const inventoryKey = items.join('|');
+    if (inventoryKey !== state.lastInventoryKey) {
+      state.lastInventoryKey = inventoryKey;
+      ui.inventory.innerHTML = '';
+      if (!items.length) ui.inventory.innerHTML = '<span class="inventory-empty">Nothing packed yet</span>';
+      items.forEach(item => {
+        const chip = document.createElement('span');
+        chip.className = 'inventory-chip';
+        chip.textContent = item;
+        ui.inventory.appendChild(chip);
+      });
+    }
   }
 
   function formatTime(seconds) {
