@@ -329,6 +329,7 @@
     return `${Math.floor(safeSeconds / 60)}:${String(safeSeconds % 60).padStart(2, '0')}`;
   }
 
+  // --- Movement & Interaction ---
   function collides(x, y, radius) {
     const level = state.level;
     for (const [rx, ry, rw, rh] of level.walls) {
@@ -448,6 +449,7 @@
     playTone(310, .14, 'triangle', .05);
   }
 
+  // --- Canvas Rendering ---
   function drawFloor() {
     const gradient = ctx.createLinearGradient(0, 0, 0, 600);
     gradient.addColorStop(0, '#394236');
