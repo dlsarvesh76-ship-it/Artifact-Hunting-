@@ -567,7 +567,9 @@
       } else {
         ctx.fillStyle = '#9ac086';
         ctx.font = '12px serif';
-        ctx.fillText('✧', 822, 269);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✧', 775 + 109 / 2, 251 + 26 / 2);
       }
       ctx.restore();
     }
