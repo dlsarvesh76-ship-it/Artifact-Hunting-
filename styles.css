@@ -22,6 +22,7 @@ body {
     #111714;
 }
 button { font: inherit; }
+button:focus-visible, .brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .game-shell { width: min(1510px, 100%); margin: 0 auto; padding: 21px 38px 15px; }
 .masthead { height: 57px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
