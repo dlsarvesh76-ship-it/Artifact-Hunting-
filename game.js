@@ -179,6 +179,9 @@
     state.activeSwitches = new Set();
     state.inventory = [];
     state.unlocked = false;
+    state.pulse = 0;
+    state.facing = 1;
+    state.walk = 0;
     state.player = { ...state.level.start, r: 12 };
     state.keys.clear();
     ui.pause.disabled = false;
