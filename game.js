@@ -117,6 +117,7 @@
     lastFragmentsKey: null, lastInventoryKey: null
   };
 
+  // --- Screen Management ---
   function showScreen(kind, title, copy, buttons, eyebrow) {
     ui.eyebrow.textContent = eyebrow || 'A TWO-CHAPTER ADVENTURE';
     ui.title.innerHTML = title;
@@ -267,6 +268,7 @@
     state.toastTimer = 2.8;
   }
 
+  // --- Journal & HUD ---
   function updateJournal() {
     const level = state.level;
     if (!level) return;
