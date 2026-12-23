@@ -166,7 +166,8 @@
     ui.foot.innerHTML = 'CHAPTER I <span>·</span> BEGINNER <span>·</span> CHAPTER II <span>·</span> ADVANCED';
   }
 
-  function startLevel(index) {
+  function startLevel(index, resetScore = false) {
+    if (resetScore) state.score = 0;
     state.levelIndex = index;
     state.level = LEVELS[index];
     state.mode = 'playing';
@@ -213,7 +214,7 @@
       ? `Every relic recovered. The temple’s story is yours now. Expedition score: ${state.score.toLocaleString()}.`
       : `The courtyard’s secrets are yours. You earned ${bonus.toLocaleString()} bonus points. The Sanctum is waiting.`;
     showScreen('victory', last ? 'THE HUNT<br><span>IS OVER</span>' : 'RELICS<br><span>RECOVERED</span>', copy, last ? [
-      { label: 'PLAY AGAIN', action: () => startLevel(0) },
+      { label: 'PLAY AGAIN', action: () => startLevel(0, true) },
       { label: 'LEVEL SELECT', action: levelSelect }
     ] : [
       { label: 'NEXT LEVEL', action: () => startLevel(1) },
