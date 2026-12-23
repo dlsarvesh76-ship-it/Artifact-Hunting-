@@ -196,6 +196,7 @@
     ui.pause.disabled = false;
     ui.restart.disabled = false;
     ui.objective.textContent = state.level.objective;
+    canvas.setAttribute('aria-label', `${state.level.name}. Move with WASD or arrow keys. Press E to interact.`);
     ui.tip.textContent = state.level.tip;
     ui.prompt.classList.remove('visible');
     updateJournal();
@@ -268,6 +269,7 @@
     ui.levelIndex.textContent = `${String(state.levelIndex + 1).padStart(2, '0')} / ${String(LEVELS.length).padStart(2, '0')}`;
     const progress = (state.foundArtifacts.size / level.artifacts.length) * 100;
     ui.progress.style.width = `${progress}%`;
+    if (ui.progress.parentElement) ui.progress.parentElement.setAttribute('aria-valuenow', String(Math.round(progress)));
     ui.artifacts.innerHTML = `${state.foundArtifacts.size} <i>/ ${level.artifacts.length}</i>`;
     ui.timer.textContent = formatTime(Math.ceil(state.remaining));
     ui.resourceLabel.textContent = state.levelIndex === 0 ? 'MAP FRAGMENTS' : 'LANTERN FLARES';
