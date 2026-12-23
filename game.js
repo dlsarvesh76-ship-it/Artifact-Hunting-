@@ -724,6 +724,7 @@
     } else ui.prompt.classList.remove('visible');
   }
 
+  // --- Main Loop ---
   let lastTime = 0, deltaTime = 0;
   function loop(now) {
     deltaTime = Math.min((now - lastTime) / 1000 || 0, .04);
@@ -750,6 +751,7 @@
     requestAnimationFrame(loop);
   }
 
+  // --- Audio & Input ---
   function playTone(frequency, duration, type, volume) {
     if (!state.soundOn) return;
     try {
