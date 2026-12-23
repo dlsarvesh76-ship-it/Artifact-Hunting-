@@ -138,6 +138,11 @@
 
   function titleScreen() {
     state.mode = 'title';
+    state.level = null;
+    state.near = null;
+    state.toastTimer = 0;
+    ui.toast.classList.remove('visible');
+    ui.prompt.classList.remove('visible');
     ui.pause.disabled = true;
     ui.restart.disabled = true;
     showScreen('title', 'ARTIFACT<br><span>HUNTING</span>', 'Beneath a forgotten temple, old maps whisper where its treasures sleep.', [
@@ -158,6 +163,9 @@
 
   function levelSelect() {
     state.mode = 'select';
+    state.toastTimer = 0;
+    ui.toast.classList.remove('visible');
+    ui.prompt.classList.remove('visible');
     showScreen('select', 'CHOOSE YOUR<br><span>EXPEDITION</span>', 'Two chapters. Two very different tests of your instincts.', [
       { label: 'I  ·  SUNKEN COURTYARD', action: () => startLevel(0) },
       { label: 'II  ·  VEILED SANCTUM', action: () => startLevel(1) },
