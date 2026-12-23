@@ -191,6 +191,7 @@
     ui.prompt.classList.remove('visible');
     updateJournal();
     hideScreen();
+    lastTime = performance.now();
     toast(index === 0 ? 'The courtyard awaits. Search for map fragments.' : 'The sanctum is sealed. Read your map before touching the switches.');
     playTone(340, .12, 'sine', .035);
   }
