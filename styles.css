@@ -116,6 +116,7 @@ kbd { display: inline-grid; place-items: center; min-width: 15px; height: 17px; 
 .page-footer b { padding: 0 6px; color: #b39359; }
 .page-footer em { color: #9e8d67; font-style: normal; }
 @keyframes appear { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .screen, .action-button, .toast, .progress-track span, .fragment-card { transition: none; animation: none; } }
 @media (min-width: 1200px) { .game-layout { grid-template-columns: minmax(0, 1fr) 315px; gap: 21px; } .journal { padding: 22px 19px 13px; } }
 @media (max-width: 860px) {
   .game-shell { padding: 14px 18px; }
