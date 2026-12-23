@@ -757,6 +757,8 @@
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     const controls = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'e', 'f', 'Escape', ' '];
     if (!controls.includes(key)) return;
+    const inMenu = state.mode === 'title' || state.mode === 'select' || state.mode === 'instructions' || state.mode === 'victory' || state.mode === 'gameover';
+    if (inMenu && key !== 'Escape') return;
     event.preventDefault();
     if (pressed) {
       if (state.keys.has(key)) return;
