@@ -250,7 +250,7 @@
     const level = state.level;
     if (!level) return;
     ui.levelName.textContent = level.name;
-    ui.levelIndex.textContent = `${String(state.levelIndex + 1).padStart(2, '0')} / 02`;
+    ui.levelIndex.textContent = `${String(state.levelIndex + 1).padStart(2, '0')} / ${String(LEVELS.length).padStart(2, '0')}`;
     const progress = (state.foundArtifacts.size / level.artifacts.length) * 100;
     ui.progress.style.width = `${progress}%`;
     ui.artifacts.innerHTML = `${state.foundArtifacts.size} <i>/ ${level.artifacts.length}</i>`;
