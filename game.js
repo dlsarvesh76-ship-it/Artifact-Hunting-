@@ -771,7 +771,10 @@
         if (state.mode === 'playing') pauseGame();
         else if (state.mode === 'paused') { state.mode = 'playing'; hideScreen(); lastTime = performance.now(); }
         else if (state.mode === 'instructions' || state.mode === 'select') titleScreen();
-      } else if (key === ' ' && state.mode === 'playing') pauseGame();
+      } else if (key === ' ') {
+        if (state.mode === 'playing') pauseGame();
+        else if (state.mode === 'paused') { state.mode = 'playing'; hideScreen(); lastTime = performance.now(); }
+      }
     } else state.keys.delete(key);
   }
 
