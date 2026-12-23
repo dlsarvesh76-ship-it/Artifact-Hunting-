@@ -30,6 +30,7 @@
     sound: document.getElementById('sound-toggle')
   };
 
+  // --- Level Data ---
   const LEVELS = [
     {
       name: 'THE SUNKEN COURTYARD',
@@ -106,6 +107,7 @@
     }
   ];
 
+  // --- Game State ---
   const state = {
     mode: 'title', levelIndex: 0, level: null, player: { x: 80, y: 510, r: 12 },
     keys: new Set(), score: 0, elapsed: 0, remaining: 0, resources: 0,
