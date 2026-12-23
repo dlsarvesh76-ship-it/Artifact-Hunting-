@@ -208,6 +208,7 @@
     if (state.mode !== 'playing') return;
     state.mode = 'paused';
     state.keys.clear();
+    ui.prompt.classList.remove('visible');
     showScreen('paused', 'TAKE A<br><span>BREATHER</span>', 'Your expedition is paused. The temple will wait.', [
       { label: 'CONTINUE', action: () => { state.mode = 'playing'; hideScreen(); lastTime = performance.now(); } },
       { label: 'RESTART LEVEL', action: () => startLevel(state.levelIndex) },
@@ -711,7 +712,7 @@
         gameOver('The temple timer ran out. Your discoveries are recorded, but the hunt is unfinished.');
       } else updateJournal();
     }
-    if (state.toastTimer > 0) {
+    if (state.toastTimer > 0 && state.mode !== 'paused') {
       state.toastTimer -= deltaTime;
       if (state.toastTimer <= 0) ui.toast.classList.remove('visible');
     }
