@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111916">
+  <title>Artifact Hunting — Temple of the Lost Sun</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Artifact Hunting home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><strong>ARTIFACT</strong><small>HUNTING</small></span>
+      </a>
+      <div class="edition"><span class="status-dot"></span> FIELD JOURNAL <span class="edition-divider">/</span> TEMPLE OF THE LOST SUN</div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient sound">♫ <span>Sound off</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Artifact Hunting game">
+      <div class="play-column">
+        <div class="game-frame">
+          <canvas id="game-canvas" width="960" height="600" aria-label="Explore the ancient temple. Move with WASD or arrow keys."></canvas>
+          <div class="canvas-vignette" aria-hidden="true"></div>
+          <div class="screen" id="screen">
+            <div class="screen-card">
+              <span class="eyebrow" id="screen-eyebrow">A TWO-CHAPTER ADVENTURE</span>
+              <div class="screen-emblem" aria-hidden="true">✧</div>
+              <h1 id="screen-title">ARTIFACT<br><span>HUNTING</span></h1>
+              <p id="screen-copy">Beneath a forgotten temple, old maps whisper where its treasures sleep.</p>
+              <div class="screen-actions" id="screen-actions"></div>
+              <div class="screen-foot" id="screen-foot">WASD / ARROWS TO MOVE <span>·</span> E TO INTERACT</div>
+            </div>
+          </div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
+        </div>
+        <div class="control-strip">
+          <div class="objective"><span class="objective-icon">◎</span><div><small>CURRENT OBJECTIVE</small><strong id="objective-text">Begin your expedition</strong></div></div>
+          <div class="control-hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> MOVE</span><span><kbd>E</kbd> INTERACT</span><span><kbd>ESC</kbd> PAUSE</span></div>
+        </div>
+      </div>
+
+      <aside class="journal" aria-label="Expedition journal">
+        <div class="journal-heading"><div><span class="eyebrow">YOUR EXPEDITION</span><h2>Field journal</h2></div><span class="journal-sigil">⌘</span></div>
+        <div class="level-progress">
+          <div><span id="level-name">AWAITING EXPEDITION</span><strong id="level-index">— / 02</strong></div>
+          <div class="progress-track"><span id="level-progress"></span></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-icon">◇</span><div><small>RELICS</small><strong id="artifact-count">0 <i>/ 0</i></strong></div></div>
+          <div class="stat"><span class="stat-icon">◷</span><div><small>TIME LEFT</small><strong id="timer">—:—</strong></div></div>
+          <div class="stat resource-stat"><span class="stat-icon">♨</span><div><small id="resource-label">LANTERN FLARES</small><strong id="resource-count">—</strong></div></div>
+          <div class="stat"><span class="stat-icon">✧</span><div><small>FIELD SCORE</small><strong id="score">0000</strong></div></div>
+        </div>
+        <div class="journal-section map-section">
+          <div class="section-title"><span>MAP FRAGMENTS</span><span class="section-count" id="fragment-count">0 / 0</span></div>
+          <div class="fragment-list" id="fragment-list"><p class="empty-note">Your map is waiting to be pieced together.</p></div>
+        </div>
+        <div class="journal-section inventory-section">
+          <div class="section-title"><span>PACK</span><span class="pack-caption">CARRIED ITEMS</span></div>
+          <div class="inventory-items" id="inventory-items"><span class="inventory-empty">Nothing packed yet</span></div>
+        </div>
+        <div class="journal-tip"><span>✦</span><p id="journal-tip">Follow the glimmer. The temple rewards a patient eye.</p></div>
+        <div class="journal-actions">
+          <button class="quiet-button" id="pause-button" type="button" disabled><span>Ⅱ</span> PAUSE</button>
+          <button class="quiet-button" id="restart-button" type="button" disabled><span>↻</span> RESTART</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>AN EXPLORER'S JOURNAL <b>·</b> EST. 1924</span><span>EVERY RUIN HAS A STORY. <em>FIND YOURS.</em></span></footer>
+  </main>
+</body>
+</html>
