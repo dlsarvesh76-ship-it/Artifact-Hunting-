@@ -219,7 +219,7 @@
       { label: 'NEXT LEVEL', action: () => startLevel(1) },
       { label: 'LEVEL SELECT', action: levelSelect }
     ], last ? 'EXPEDITION COMPLETE' : 'CHAPTER I COMPLETE');
-    ui.foot.innerHTML = 'THE SUNKEN COURTYARD <span>·</span> COMPLETE';
+    ui.foot.innerHTML = `${state.level.name} <span>·</span> COMPLETE`;
     ui.pause.disabled = true;
     ui.restart.disabled = true;
     playTone(660, .16, 'sine', .05);
